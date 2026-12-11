@@ -19,14 +19,24 @@ public abstract class Membresia {
         this.codigo = codigo;
         setSede(sede);
         setFechaInicio(fechaInicio);
-        if (socio == null) {
-            throw new ValidacionException("La membresía debe asociarse a un socio.");
-        }
-        this.socio = socio;
+        setSocio(socio); // Reutiliza el setter
         this.estado = EstadoMembresia.PENDIENTE_PAGO;
     }
 
+    public Membresia(String codigo, String sede, LocalDate fechaInicio, Socio socio, EstadoMembresia estado)
+            throws ValidacionException {
+        this(codigo, sede, fechaInicio, socio);
+        setEstado(estado);
+    }
+
     public abstract double calcularCuota();
+
+    public String getTipoMembresia() {
+        if (this instanceof MembresiaMensual) return "Mensual";
+        if (this instanceof MembresiaTrimestral) return "Trimestral";
+        if (this instanceof MembresiaAnual) return "Anual";
+        return "Desconocido";
+    }
 
     public String getCodigo() { return codigo; }
     public String getSede() { return sede; }
@@ -53,7 +63,17 @@ public abstract class Membresia {
         this.fechaInicio = fechaInicio;
     }
 
-    public void setEstado(EstadoMembresia estado) {
+    public void setEstado(EstadoMembresia estado) throws ValidacionException {
+        if (estado == null) {
+            throw new ValidacionException("El estado de la membresía no puede estar vacío.");
+        }
         this.estado = estado;
+    }
+
+    public void setSocio(Socio socio) throws ValidacionException {
+        if (socio == null) {
+            throw new ValidacionException("La membresía debe asociarse a un socio.");
+        }
+        this.socio = socio;
     }
 }

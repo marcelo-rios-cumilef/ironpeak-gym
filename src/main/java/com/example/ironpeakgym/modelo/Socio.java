@@ -30,7 +30,11 @@ public class Socio {
         if (rut == null || rut.isBlank()) {
             throw new ValidacionException("El RUT no puede estar vacío.");
         }
-        this.rut = rut.trim();
+        String rutLimpio = rut.trim().toUpperCase();
+        if (!rutLimpio.matches("^\\d{1,2}(\\.?\\d{3}){2}-[0-9K]$")) {
+            throw new ValidacionException("El RUT debe tener un formato válido (ej: 12345678-9).");
+        }
+        this.rut = rutLimpio;
     }
 
     public void setNombreCompleto(String nombreCompleto) throws ValidacionException {
@@ -48,13 +52,38 @@ public class Socio {
     }
 
     public void setCorreo(String correo) throws ValidacionException {
-        if (correo == null || !correo.contains("@")) {
-            throw new ValidacionException("El correo debe contener un '@'.");
+        if (correo == null || !correo.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
+            throw new ValidacionException("El correo electrónico debe tener un formato válido (ej: nombre@dominio.cl).");
         }
         this.correo = correo.trim();
     }
 
-    public void agregarMembresia(Membresia membresia) {
-        membresias.add(membresia);
+    public void agregarMembresia(Membresia membresia) throws ValidacionException {
+        if (membresia == null) {
+            throw new ValidacionException("No se puede agregar una membresía nula.");
+        }
+        this.membresias.add(membresia);
+    }
+
+    public boolean eliminarMembresia(String codigo) {
+        return this.membresias.removeIf(m -> m.getCodigo().equalsIgnoreCase(codigo));
+    }
+
+    public int contarMembresias() {
+        return this.membresias.size();
+    }
+
+    public double calcularTotalCuotas() {
+        double total = 0;
+        for (Membresia m : this.membresias) {
+            total += m.calcularCuota();
+        }
+        return total;
+    }
+
+    @Override
+    public String toString() {
+        return rut + " - " + nombreCompleto;
     }
 }
+
