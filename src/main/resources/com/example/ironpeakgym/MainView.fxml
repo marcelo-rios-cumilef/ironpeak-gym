@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+            fx:controller="com.example.ironpeakgym.controller.MainController"
+            stylesheets="@styles.css" prefWidth="1040" prefHeight="620">
+
+    <top>
+        <VBox styleClass="header-bar" spacing="4">
+            <Label text="IRONPEAK GYM — Gestión de Membresías" styleClass="header-title"/>
+            <Label text="Control de socios, planes, cuotas y días congelables" styleClass="header-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="14" styleClass="card-panel">
+            <BorderPane.margin>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </BorderPane.margin>
+
+            <!-- Barra de búsqueda en tiempo real y acciones CRUD -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Buscar:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtBuscar" promptText="Filtrar por código, RUT, nombre o sede..." HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nueva Membresía" onAction="#onNuevaMembresia" styleClass="btn-primary"/>
+                <Button text="Editar Seleccionada" onAction="#onEditarMembresia" styleClass="btn-warning"/>
+                <Button text="Eliminar" onAction="#onEliminarMembresia" styleClass="btn-danger"/>
+            </HBox>
+
+            <!-- Tabla principal -->
+            <TableView fx:id="tablaMembresias" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="95"/>
+                    <TableColumn fx:id="colRut" text="RUT Socio" prefWidth="110"/>
+                    <TableColumn fx:id="colNombre" text="Nombre Socio" prefWidth="180"/>
+                    <TableColumn fx:id="colSede" text="Sede" prefWidth="80"/>
+                    <TableColumn fx:id="colFecha" text="Inicio" prefWidth="100"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="125"/>
+                    <TableColumn fx:id="colCuota" text="Cuota ($)" prefWidth="95"/>
+                    <TableColumn fx:id="colCongelables" text="Días Cong." prefWidth="85"/>
+                </columns>
+                <placeholder>
+                    <Label text="No hay membresías registradas o que coincidan con la búsqueda."/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="footer-bar" spacing="30" alignment="CENTER_RIGHT">
+            <Label fx:id="lblTotalRegistros" text="Total membresías: 0" styleClass="footer-label"/>
+            <Label fx:id="lblTotalRecaudacion" text="Total cuotas: $0" styleClass="footer-label"/>
+        </HBox>
+    </bottom>
+</BorderPane>
